@@ -606,7 +606,7 @@ const store = {
   clear(){ for(const k of Object.keys(mem)) delete mem[k]; try{ Object.keys(localStorage).filter(k=>k.startsWith("fh_")).forEach(k=>localStorage.removeItem(k)); }catch(e){} }
 };
 
-const TRIAL_DAYS = 7;
+const TRIAL_DAYS = 3;
 const FREE_DECOMPOSE_PER_DAY = 1;
 const FREE_HISTORY_DAYS = 7;
 const $ = s => document.querySelector(s);
@@ -687,9 +687,9 @@ de: {
   "buy.restore":"Kauf wiederherstellen", "buy.terms":"Nutzungsbedingungen", "buy.privacy":"Datenschutz",
   "plan.unlocked":"Freigeschaltet", "plan.thanks":"Danke! Dein Jahresabo ist aktiv, alle Funktionen sind freigeschaltet.",
   "plan.trial":{one:"Test: noch {n} Tag", other:"Test: noch {n} Tage"},
-  "plan.trialText":"Du testest gerade alles 7 Tage kostenlos. Danach bleiben Aufgaben, Deadlines, Erinnerungen und die letzten 7 Tage im Journal kostenlos.",
+  "plan.trialText":"Du testest gerade alles 3 Tage kostenlos. Danach bleiben Aufgaben, Deadlines, Erinnerungen und die letzten 7 Tage im Journal kostenlos.",
   "plan.free":"Kostenlose Version",
-  "plan.freeText":"Deine 7 Testtage sind vorbei, alle deine Daten sind noch da. Mit dem Jahresabo bekommst du unbegrenztes Zerlegen und deinen ganzen Verlauf zurück.",
+  "plan.freeText":"Deine 3 Testtage sind vorbei, alle deine Daten sind noch da. Mit dem Jahresabo bekommst du unbegrenztes Zerlegen und deinen ganzen Verlauf zurück.",
   "buy.opening":"Kauf wird geöffnet …", "buy.ok":"Freigeschaltet. Viel Freude mit FocusHer!",
   "buy.err":"Der Kauf hat nicht geklappt. Es wurde nichts abgebucht. Versuch es bitte später noch einmal.",
   "buy.web":"In der App aus dem App Store oder Google Play kaufst du hier direkt über Apple oder Google. In dieser Browser-Vorschau gibt es noch keinen Kauf.",
@@ -789,9 +789,9 @@ en: {
   "promo.price":"{p} per year, about €2.50 a month. Cancel anytime.",
   "plan.unlocked":"Unlocked", "plan.thanks":"Thank you. Your yearly subscription is active and all features are unlocked.",
   "plan.trial":{one:"Trial: {n} day left", other:"Trial: {n} days left"},
-  "plan.trialText":"You're trying everything free for 7 days. After that, tasks, deadlines, reminders and the last 7 days of your journal stay free.",
+  "plan.trialText":"You're trying everything free for 3 days. After that, tasks, deadlines, reminders and the last 7 days of your journal stay free.",
   "plan.free":"Free version",
-  "plan.freeText":"Your 7 trial days are over, and all your data is still here. With the yearly subscription you get unlimited breakdowns and your whole history back.",
+  "plan.freeText":"Your 3 trial days are over, and all your data is still here. With the yearly subscription you get unlimited breakdowns and your whole history back.",
   "buy.opening":"Opening purchase …", "buy.ok":"Unlocked. Enjoy FocusHer.",
   "buy.err":"The purchase didn't go through. You haven't been charged. Please try again later.",
   "buy.web":"In the app from the App Store or Google Play, you buy directly through Apple or Google here. There's no purchase in this browser preview yet.",
@@ -868,7 +868,7 @@ Object.assign(I18N.de, {
   "tour.listTitle":"Abhaken gibt einen Funken", "tour.listText":"Tippe auf den Kreis neben einer Aufgabe, wenn sie erledigt ist. Ein paar Beispiel-Aufgaben stehen schon da. Du kannst sie einfach löschen.",
   "tour.decTitle":"Zu groß? Zerlegen!", "tour.decText":"Im Tab „Zerlegen“ schreibst du eine Aufgabe hinein, die sich riesig anfühlt. Daraus werden 3 bis 5 kleine Schritte, der erste ist immer leicht.",
   "tour.jarTitle":"Dein Funken-Glas", "tour.jarText":"Alles, was du schaffst, landet hier als Funke. Ohne Serien, die reißen können. Du kannst auch kleine Erfolge eintragen, die auf keiner Liste standen.",
-  "tour.moreTitle":"Einstellungen und Vollversion", "tour.moreText":"Unter „Mehr“ findest du Name, Sprache, dunklen Modus, Textgröße und Feedback. Die ersten 7 Tage kannst du alles kostenlos nutzen.",
+  "tour.moreTitle":"Einstellungen und Vollversion", "tour.moreText":"Unter „Mehr“ findest du Name, Sprache, dunklen Modus, Textgröße und Feedback. Die ersten 3 Tage kannst du alles kostenlos nutzen.",
   "tour.doneTitle":"Alles bereit{name}", "tour.doneText":"Fang mit einer kleinen Sache an. Das reicht völlig. Die Anleitung findest du jederzeit wieder unter „Mehr“.",
   "tour.replayHead":"Kurze Anleitung", "tour.replaySub":"Zeigt dir noch einmal, wo du was findest", "tour.replayBtn":"Ansehen"
 });
@@ -880,7 +880,7 @@ Object.assign(I18N.en, {
   "tour.listTitle":"Ticking off earns a spark", "tour.listText":"Tap the circle next to a task when it’s done. A few example tasks are already there. Feel free to delete them.",
   "tour.decTitle":"Too big? Break it down!", "tour.decText":"In the “Break it down” tab, type a task that feels huge. It turns into 3 to 5 small steps, and the first one is always easy.",
   "tour.jarTitle":"Your spark jar", "tour.jarText":"Everything you get done lands here as a spark. No streaks that can break. You can also add small wins that were never on a list.",
-  "tour.moreTitle":"Settings and full version", "tour.moreText":"Under “More” you’ll find your name, language, dark mode, text size and feedback. You can use everything free for the first 7 days.",
+  "tour.moreTitle":"Settings and full version", "tour.moreText":"Under “More” you’ll find your name, language, dark mode, text size and feedback. You can use everything free for the first 3 days.",
   "tour.doneTitle":"All set{name}", "tour.doneText":"Start with one small thing. That’s plenty. You can find this guide again any time under “More”.",
   "tour.replayHead":"Quick guide", "tour.replaySub":"Shows you again where to find everything", "tour.replayBtn":"Show"
 });

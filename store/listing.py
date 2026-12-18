@@ -78,7 +78,7 @@ DEINE DATEN BLEIBEN BEI DIR
 Kein Konto, keine Werbung, kein Tracking. Aufgaben, Deadlines und Journal werden nur auf deinem Gerät gespeichert.
 
 KOSTENLOS TESTEN, DANN FREI WÄHLEN
-In den ersten 7 Tagen kannst du alles kostenlos nutzen. Danach bleiben Aufgaben, Deadlines, Erinnerungen und die letzten 7 Tage im Journal kostenlos; der KI-Zerleger ist einmal pro Tag frei.
+In den ersten 3 Tagen kannst du alles kostenlos nutzen. Danach bleiben Aufgaben, Deadlines, Erinnerungen und die letzten 7 Tage im Journal kostenlos; der KI-Zerleger ist einmal pro Tag frei.
 
 Die Vollversion mit unbegrenztem KI-Zerleger und vollständigem Journal gibt es als Jahresabo für 29,99 € pro Jahr. Die Zahlung erfolgt über deinen Apple-Account. Das Abo verlängert sich automatisch um ein weiteres Jahr, wenn du es nicht mindestens 24 Stunden vor Ablauf kündigst. Kündigen kannst du jederzeit in den Einstellungen deines Apple-Accounts unter „Abonnements“.
 
@@ -99,7 +99,7 @@ REVIEW_NOTES = """1. Screen recording: attached in our reply in App Store Connec
 
 6. Regulated industry: Not applicable. FocusHer is an organisation tool, not a medical device; it does not diagnose or treat anything and contains no third-party protected material.
 
-7. In-App Purchase: one auto-renewable subscription "FocusHer Vollversion" (focusher_jahr), 1 year, 29.99 EUR. During the first 7 days after installation all features are free (local trial, no payment). After that the free version keeps tasks, deadlines and reminders; the subscription unlocks unlimited AI decomposition and the full journal history. Purchase flow: tab "Mehr" -> "Vollversion holen" (title, length, price, Terms of Use (Apple EULA) and privacy policy links are shown). "Käufe wiederherstellen" restores purchases.
+7. In-App Purchase: one auto-renewable subscription "FocusHer Vollversion" (focusher_jahr), 1 year, 29.99 EUR. During the first 3 days after installation all features are free (local trial, no payment). After that the free version keeps tasks, deadlines and reminders; the subscription unlocks unlimited AI decomposition and the full journal history. Purchase flow: tab "Mehr" -> "Vollversion holen" (title, length, price, Terms of Use (Apple EULA) and privacy policy links are shown). "Käufe wiederherstellen" restores purchases.
 
 Contact: Walter Götz, goetzshop1@gmail.com, +49 175 2884748"""
 
