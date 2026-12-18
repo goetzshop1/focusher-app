@@ -561,6 +561,22 @@ nav.tabs button[aria-selected="true"] svg{color:var(--lav)}
   </div>
 </nav>
 
+<div class="tour" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="tour-dim" id="promoDim"></div>
+  <div class="tour-card" id="promoCard" style="bottom:24px">
+    <div class="tour-emoji">✨</div>
+    <h2 id="promoTitle"></h2>
+    <p class="muted" id="promoText"></p>
+    <ul class="plan-list" style="margin:0">
+      <li data-i18n="plan.l1">Unbegrenzt Aufgaben zerlegen</li>
+      <li data-i18n="plan.l2">Dein ganzes Funken-Journal, ohne Zeitgrenze</li>
+      <li data-i18n="plan.l3">KI-Zerleger und alle neuen Funktionen</li>
+    </ul>
+    <button class="btn block" type="button" id="promoGo"></button>
+    <p class="sub-note" style="margin:0;text-align:center" id="promoPrice"></p>
+    <button class="linkbtn" type="button" id="promoLater" style="align-self:center"></button>
+  </div>
+</div>
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="tour-dim" id="tourDim"></div>
   <div class="tour-spot" id="tourSpot" hidden></div>
@@ -662,6 +678,11 @@ de: {
   "jar.empty1":"Noch leer.", "jar.empty2":"Dein erster Funke kommt hierher.", "jar.aria":"Funkenglas: {n} Funken in den letzten 30 Tagen",
   "plan.head":"FocusHer Vollversion", "plan.l1":"Unbegrenzt Aufgaben zerlegen", "plan.l2":"Dein ganzes Funken-Journal, ohne Zeitgrenze", "plan.l3":"KI-Zerleger und alle neuen Funktionen",
   "buy.pre":"Vollversion holen · ", "buy.post":" pro Jahr",
+  "promo.trialTitle":{one:"Noch {n} Tag alles gratis", other:"Noch {n} Tage alles gratis"},
+  "promo.trialText":"Danach kannst du nur noch eine Aufgabe pro Tag zerlegen und siehst nur die letzten 7 Tage im Journal. Mit der Vollversion bleibt alles offen.",
+  "promo.freeTitle":"Hol dir FocusHer ganz zurück",
+  "promo.go":"Vollversion ansehen", "promo.later":"Vielleicht später",
+  "promo.price":"{p} pro Jahr, also etwa 2,50 € im Monat. Jederzeit kündbar.",
   "buy.note":"Das sind etwa 2,50 € im Monat. Das Abo verlängert sich jedes Jahr automatisch und lässt sich jederzeit in den Einstellungen deines Apple- oder Google-Kontos kündigen, spätestens 24 Stunden vor Ablauf.",
   "buy.restore":"Kauf wiederherstellen", "buy.terms":"Nutzungsbedingungen", "buy.privacy":"Datenschutz",
   "plan.unlocked":"Freigeschaltet", "plan.thanks":"Danke! Dein Jahresabo ist aktiv, alle Funktionen sind freigeschaltet.",
@@ -761,6 +782,11 @@ en: {
   "buy.pre":"Get full version · ", "buy.post":" / year",
   "buy.note":"That's about €2.50 a month. The subscription renews automatically every year and you can cancel it at any time in your Apple or Google account settings, at least 24 hours before it ends.",
   "buy.restore":"Restore purchase", "buy.terms":"Terms of Use", "buy.privacy":"Privacy",
+  "promo.trialTitle":{one:"{n} day left to use everything free", other:"{n} days left to use everything free"},
+  "promo.trialText":"After that you can break down one task per day and only see the last 7 days in your journal. With the full version everything stays open.",
+  "promo.freeTitle":"Get all of FocusHer back",
+  "promo.go":"See the full version", "promo.later":"Maybe later",
+  "promo.price":"{p} per year, about €2.50 a month. Cancel anytime.",
   "plan.unlocked":"Unlocked", "plan.thanks":"Thank you. Your yearly subscription is active and all features are unlocked.",
   "plan.trial":{one:"Trial: {n} day left", other:"Trial: {n} days left"},
   "plan.trialText":"You're trying everything free for 7 days. After that, tasks, deadlines, reminders and the last 7 days of your journal stay free.",
@@ -1993,9 +2019,34 @@ $("#tourSkip").addEventListener("click", () => {
 $("#tourName").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("#tourNext").click(); } });
 addEventListener("resize", () => { if(!$("#tour").hidden) placeTour(); });
 $("#tourReplay").addEventListener("click", startTour);
+/* ---------- Vollversion beim Start vorstellen (höchstens alle 2 Tage) ---------- */
+function closePromo(){ $("#promo").hidden = true; document.body.style.overflow = ""; }
+function showPromo(){
+  if(S.unlocked || !$("#tour").hidden) return;
+  const left = trialLeft();
+  $("#promoTitle").textContent = left > 0 ? t("promo.trialTitle", {n: left}) : t("promo.freeTitle");
+  $("#promoText").textContent = left > 0 ? t("promo.trialText") : t("plan.freeText");
+  $("#promoGo").textContent = t("promo.go");
+  $("#promoLater").textContent = t("promo.later");
+  $("#promoPrice").textContent = t("promo.price", {p: (STORE && STORE.price) || "29,99 €"});
+  $("#promo").hidden = false; document.body.style.overflow = "hidden";
+  store.set("promoAt", Date.now());
+}
+function maybePromo(){
+  if(S.unlocked || !store.get("onboarded", false)) return;
+  if(Date.now() - store.get("promoAt", 0) < 2*DAY) return;
+  setTimeout(showPromo, 1200);
+}
+$("#promoLater").addEventListener("click", closePromo);
+$("#promoDim").addEventListener("click", closePromo);
+$("#promoGo").addEventListener("click", () => {
+  closePromo(); go("mehr");
+  setTimeout(() => { const c = $("#unlockCard"); if(c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 80);
+});
 load(); applyStatic(); renderSuggest(); renderMoods(); setAiNote(aiState); applySettings(); welcomeBack(); renderAll(); resetBtnBack();
 let startTab = "heute"; try{ startTab = sessionStorage.getItem("fh_tab") || "heute"; }catch(e){}
 go(startTab);
 if(!store.get("onboarded", false)) setTimeout(startTour, 300);
+else maybePromo();
 })();
 </script>
