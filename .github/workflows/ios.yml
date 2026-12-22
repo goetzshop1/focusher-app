@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
     env:
       API_KEY_ID: Z7T5YKSW7U
       API_ISSUER: 951bd4e3-5906-4027-aa20-7cbb4507902b
