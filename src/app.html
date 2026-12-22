@@ -2004,8 +2004,11 @@ function showTour(){
 }
 function startTour(){ tourI = 0; $("#tour").hidden = false; document.body.style.overflow = "hidden"; showTour(); }
 function endTour(){
+  const first = !store.get("onboarded", false);
   tourSaveName(); store.set("onboarded", true);
   $("#tour").hidden = true; document.body.style.overflow = ""; go("heute");
+  // Beim allerersten Start direkt nach der Tour die Vollversion vorstellen.
+  if(first && !S.unlocked) setTimeout(showPromo, 700);
 }
 $("#tourNext").addEventListener("click", () => {
   if(TOUR[tourI].name) tourSaveName();
