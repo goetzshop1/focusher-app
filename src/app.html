@@ -278,6 +278,10 @@ nav.tabs button[aria-selected="true"] svg{color:var(--lav)}
   <!-- HEUTE -->
   <section class="screen" id="s-heute" data-screen="heute">
     <div id="welcomeBack" class="welcome" hidden></div>
+    <div id="newYear" class="impulse" hidden>
+      <div class="row"><span class="eyebrow" id="nyTitle"></span><button class="linkbtn" type="button" id="nyHide"></button></div>
+      <p id="nyText"></p>
+    </div>
     <div id="impulse" class="impulse" hidden>
       <div class="row"><span class="eyebrow" data-i18n="imp.head">Impuls für heute</span><button class="linkbtn" type="button" id="impHide" data-i18n="imp.hide">Für heute ausblenden</button></div>
       <p id="impText"></p>
@@ -681,6 +685,8 @@ de: {
   "promo.trialTitle":{one:"Noch {n} Tag alles gratis", other:"Noch {n} Tage alles gratis"},
   "promo.trialText":"Danach kannst du nur noch eine Aufgabe pro Tag zerlegen und siehst nur die letzten 7 Tage im Journal. Mit der Vollversion bleibt alles offen.",
   "promo.freeTitle":"Hol dir FocusHer ganz zurück",
+  "ny.byeTitle":"Guten Rutsch! 🎆", "ny.byeText":"Danke, dass du 2026 mit FocusHer unterwegs warst. Komm gut und entspannt ins neue Jahr.",
+  "ny.helloTitle":"Willkommen in {y}! ✨", "ny.helloText":"Schön, dass du da bist. Ein kleiner Schritt nach dem anderen, auch in diesem Jahr.", "ny.hide":"Ausblenden",
   "promo.go":"Vollversion ansehen", "promo.later":"Vielleicht später",
   "promo.price":"{p} pro Jahr, also etwa 2,50 € im Monat. Jederzeit kündbar.",
   "buy.note":"Das sind etwa 2,50 € im Monat. Das Abo verlängert sich jedes Jahr automatisch und lässt sich jederzeit in den Einstellungen deines Apple- oder Google-Kontos kündigen, spätestens 24 Stunden vor Ablauf.",
@@ -785,6 +791,8 @@ en: {
   "promo.trialTitle":{one:"{n} day left to use everything free", other:"{n} days left to use everything free"},
   "promo.trialText":"After that you can break down one task per day and only see the last 7 days in your journal. With the full version everything stays open.",
   "promo.freeTitle":"Get all of FocusHer back",
+  "ny.byeTitle":"Happy New Year’s Eve! 🎆", "ny.byeText":"Thank you for spending 2026 with FocusHer. Have a calm start into the new year.",
+  "ny.helloTitle":"Welcome to {y}! ✨", "ny.helloText":"Glad you are here. One small step at a time, this year too.", "ny.hide":"Hide",
   "promo.go":"See the full version", "promo.later":"Maybe later",
   "promo.price":"{p} per year, about €2.50 a month. Cancel anytime.",
   "plan.unlocked":"Unlocked", "plan.thanks":"Thank you. Your yearly subscription is active and all features are unlocked.",
@@ -1893,6 +1901,20 @@ function welcomeBack(){
   S.lastVisit = Date.now(); store.set("lastVisit", S.lastVisit);
 }
 
+/* ---------- Neujahrsgruß: 30./31.12. „Guten Rutsch“, 1.–7.1. „Willkommen“ ---------- */
+function renderNewYear(){
+  const box = $("#newYear"); if(!box) return;
+  const n = new Date(), m = n.getMonth(), d = n.getDate();
+  let k = null, y = n.getFullYear();
+  if(m === 11 && d >= 30){ k = "bye"; y = y + 1; } else if(m === 0 && d <= 7){ k = "hello"; }
+  const key = k ? "ny_" + k + "_" + y : "";
+  if(!k || store.get(key, false)){ box.hidden = true; return; }
+  $("#nyTitle").textContent = t("ny." + k + "Title", {y});
+  $("#nyText").textContent = t("ny." + k + "Text");
+  $("#nyHide").textContent = t("ny.hide");
+  $("#nyHide").onclick = () => { store.set(key, true); box.hidden = true; };
+  box.hidden = false;
+}
 function renderImpulse(){
   const box = $("#impulse"); if(!box) return;
   if(store.get("impHidden", "") === dayKey()){ box.hidden = true; return; }
@@ -2046,7 +2068,7 @@ $("#promoGo").addEventListener("click", () => {
   closePromo(); go("mehr");
   setTimeout(() => { const c = $("#unlockCard"); if(c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 80);
 });
-load(); applyStatic(); renderSuggest(); renderMoods(); setAiNote(aiState); applySettings(); welcomeBack(); renderAll(); resetBtnBack();
+load(); applyStatic(); renderSuggest(); renderMoods(); setAiNote(aiState); applySettings(); welcomeBack(); renderNewYear(); renderAll(); resetBtnBack();
 let startTab = "heute"; try{ startTab = sessionStorage.getItem("fh_tab") || "heute"; }catch(e){}
 go(startTab);
 if(!store.get("onboarded", false)) setTimeout(startTour, 300);
